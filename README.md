@@ -13,6 +13,7 @@
 - 正式實驗在應用與模型容器內完成：16 個固定情境、兩個版本、各重複 3 次，共 96 次真實推論。原版通過 9/48、改進版 48/48；可行情境成功率為 9/36（25%）及 36/36（100%）。原始資料見 `results/podman/model/`。
 - 已逐次重算指標，核對 96 個不同 response id、成對相同的模型輸入、獨立 oracle、資料集與 Agent 模組雜湊。檢查結果見 `results/podman/evidence_audit.json`；重查可執行 `python -X utf8 scripts/audit_submission.py`，無須重新推論。
 - 課程專用私人倉庫：[zhangjunxiang558/ai-agent-study-planner](https://github.com/zhangjunxiang558/ai-agent-study-planner)。程式、報告與測試證據一併放在此倉庫；老師與助教存取權仍待確認。`.github/workflows/verify.yml` 提供程式與真正 Podman 的 CI，執行狀態以 Actions 為準。
+- [GitHub Actions 第 1 次完整驗證](https://github.com/zhangjunxiang558/ai-agent-study-planner/actions/runs/47666161416) 已通過，tests 與 podman 兩個 job 均成功。檢測版本為 `3d12eb0193938de1ee05202043f49dfb0bbc48fe`，紀錄見 `results/github_actions.json`。本次後續提交僅補成功證據，報告仍採 Windows 容器實驗數字。
 - 較早的原生 Linux 模型實驗仍保留於 `results/` 根目錄；本次報告全部使用 `results/podman/model/` 的容器結果，兩種環境的延遲不混用。受限開發主機的 Podman 失敗留於 `results/history/restricted_host_podman/`。離線 MockTransport 僅用於契約與故障注入測試。
 
 ## 最快開始

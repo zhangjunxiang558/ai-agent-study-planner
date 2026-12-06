@@ -4,7 +4,9 @@
   "visibility": "private",
   "default_branch": "main",
   "teacher_access_status": "not_confirmed",
-  "ci_status": "not_verified",
-  "verified_content_commit": "9597c7b95a18734cda3d8e60720c55f70128e5e2",
-  "files_uploaded": 282
+  "ci_status": "passed",
+  "verified_content_commit": "3d12eb0193938de1ee05202043f49dfb0bbc48fe",
+  "files_uploaded": 283,
+  "ci_run_url": "https://github.com/zhangjunxiang558/ai-agent-study-planner/actions/runs/47666161416",
+  "ci_tested_commit": "3d12eb0193938de1ee05202043f49dfb0bbc48fe"
 }

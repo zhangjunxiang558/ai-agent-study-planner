@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "repository": "zhangjunxiang558/ai-agent-study-planner",
+  "tested_commit": "3d12eb0193938de1ee05202043f49dfb0bbc48fe",
+  "branch": "main",
+  "workflow_name": "Assignments 2 and 3 verification",
+  "workflow_id": 443110217,
+  "run_id": 47666161416,
+  "run_url": "https://github.com/zhangjunxiang558/ai-agent-study-planner/actions/runs/47666161416",
+  "workflow_status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 146134493463,
+      "name": "podman",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 146134493670,
+      "name": "tests",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15994987679,
+      "name": "podman-verification-evidence",
+      "size_in_bytes": 330466,
+      "digest": "sha256:8d4e95c8b8b883155c2ea1e4caeb40d2121dfe396d867ebf143d10c3a42df852",
+      "created_at": "2026-12-06T15:29:07Z",
+      "expires_at": "2027-03-06T15:19:05Z"
+    },
+    {
+      "id": 15994532822,
+      "name": "offline-rule-debug-results",
+      "size_in_bytes": 143817,
+      "digest": "sha256:92ecb40f29cdc09ba17e944105f9d58dff6d89ab9aa0eac5a6f4fa7b2cc39fe1",
+      "created_at": "2026-12-06T15:19:36Z",
+      "expires_at": "2027-03-06T15:19:05Z"
+    }
+  ],
+  "note": "CI independently passed tests and complete Podman verification. Report metrics remain the Windows Podman experiment in results/podman/model; CI artifact expiration does not remove those committed raw traces."
+}
