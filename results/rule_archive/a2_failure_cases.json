@@ -1,0 +1,819 @@
+[
+  {
+    "case_id": "T05",
+    "problem": "先輸入彈性單元導致緊急單元遺漏",
+    "before": {
+      "status": "failed",
+      "items": [],
+      "revision": 1,
+      "provider": "rule",
+      "version": "baseline",
+      "message": "初次排程未通過檢查；作業二版本停止並保留舊計畫。",
+      "validation": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "MISSING_TASK",
+            "message": "遺漏單元：urgent"
+          }
+        ],
+        "daily_minutes": {
+          "2026-12-07": 60
+        },
+        "coverage": {
+          "scheduled": 1,
+          "pending": 2
+        }
+      },
+      "trace": {
+        "run_id": "fe0fed99075941bc91a575f4178a525d",
+        "version": "baseline",
+        "provider": "rule",
+        "events": [
+          {
+            "type": "UserInput",
+            "elapsed_ms": 0.013,
+            "text": "請安排剩餘讀書單元，符合所有限制。"
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.015,
+            "summary": "先讀取最新科目、時間容量與完成紀錄。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.016,
+            "tool": "get_study_state",
+            "arguments": {}
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.094,
+            "tool": "get_study_state",
+            "ok": true,
+            "result": {
+              "name": "先輸入彈性單元導致緊急單元遺漏",
+              "start_date": "2026-12-07",
+              "capacities": {
+                "2026-12-07": 60,
+                "2026-12-08": 60
+              },
+              "tasks": [
+                {
+                  "id": "flex",
+                  "subject": "測試科目",
+                  "title": "flex 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "urgent",
+                  "subject": "測試科目",
+                  "title": "urgent 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-07",
+                  "prerequisites": []
+                }
+              ],
+              "completed": [],
+              "revision": 1,
+              "active_plan_id": null,
+              "progress": {
+                "total": 2,
+                "completed": 0,
+                "pending": 2,
+                "unit_percent": 0.0,
+                "minute_percent": 0.0,
+                "remaining_minutes": 120
+              }
+            }
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.095,
+            "summary": "依目前輸入產生候選計畫，再用工具檢查。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.101,
+            "tool": "validate_plan",
+            "arguments": {
+              "items": [
+                {
+                  "task_id": "flex",
+                  "date": "2026-12-07"
+                }
+              ],
+              "expected_revision": 1
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.177,
+            "tool": "validate_plan",
+            "ok": true,
+            "result": {
+              "valid": false,
+              "errors": [
+                {
+                  "code": "MISSING_TASK",
+                  "message": "遺漏單元：urgent"
+                }
+              ],
+              "daily_minutes": {
+                "2026-12-07": 60
+              },
+              "coverage": {
+                "scheduled": 1,
+                "pending": 2
+              }
+            }
+          },
+          {
+            "type": "Final",
+            "elapsed_ms": 0.179,
+            "status": "failed",
+            "message": "初次排程未通過檢查；作業二版本停止並保留舊計畫。"
+          }
+        ],
+        "tool_calls": 2,
+        "llm_calls": 0,
+        "created_at": "2026-12-05T14:56:26.509188+00:00",
+        "duration_ms": 0.18,
+        "status": "failed"
+      }
+    },
+    "after": {
+      "status": "draft",
+      "items": [
+        {
+          "task_id": "urgent",
+          "date": "2026-12-07"
+        },
+        {
+          "task_id": "flex",
+          "date": "2026-12-08"
+        }
+      ],
+      "revision": 1,
+      "provider": "rule",
+      "version": "enhanced",
+      "search_nodes": 3,
+      "message": "依期限、單元時間與先修關係搜尋到通過限制的安排。",
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "daily_minutes": {
+          "2026-12-07": 60,
+          "2026-12-08": 60
+        },
+        "coverage": {
+          "scheduled": 2,
+          "pending": 2
+        }
+      },
+      "trace": {
+        "run_id": "55cf3cb68edd48b290f1147b82e52198",
+        "version": "enhanced",
+        "provider": "rule",
+        "events": [
+          {
+            "type": "UserInput",
+            "elapsed_ms": 0.013,
+            "text": "請安排剩餘讀書單元，符合所有限制。"
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.015,
+            "summary": "先讀取最新科目、時間容量與完成紀錄。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.017,
+            "tool": "get_study_state",
+            "arguments": {}
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.123,
+            "tool": "get_study_state",
+            "ok": true,
+            "result": {
+              "name": "先輸入彈性單元導致緊急單元遺漏",
+              "start_date": "2026-12-07",
+              "capacities": {
+                "2026-12-07": 60,
+                "2026-12-08": 60
+              },
+              "tasks": [
+                {
+                  "id": "flex",
+                  "subject": "測試科目",
+                  "title": "flex 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "urgent",
+                  "subject": "測試科目",
+                  "title": "urgent 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-07",
+                  "prerequisites": []
+                }
+              ],
+              "completed": [],
+              "revision": 1,
+              "active_plan_id": null,
+              "progress": {
+                "total": 2,
+                "completed": 0,
+                "pending": 2,
+                "unit_percent": 0.0,
+                "minute_percent": 0.0,
+                "remaining_minutes": 120
+              }
+            }
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.125,
+            "summary": "依目前輸入產生候選計畫，再用工具檢查。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.131,
+            "tool": "validate_plan",
+            "arguments": {
+              "items": [
+                {
+                  "task_id": "flex",
+                  "date": "2026-12-07"
+                }
+              ],
+              "expected_revision": 1
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.218,
+            "tool": "validate_plan",
+            "ok": true,
+            "result": {
+              "valid": false,
+              "errors": [
+                {
+                  "code": "MISSING_TASK",
+                  "message": "遺漏單元：urgent"
+                }
+              ],
+              "daily_minutes": {
+                "2026-12-07": 60
+              },
+              "coverage": {
+                "scheduled": 1,
+                "pending": 2
+              }
+            }
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.22,
+            "summary": "候選計畫違反限制，啟用期限與先修關係感知的搜尋工具。",
+            "feedback": [
+              {
+                "code": "MISSING_TASK",
+                "message": "遺漏單元：urgent"
+              }
+            ]
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.222,
+            "tool": "repair_plan",
+            "arguments": {
+              "expected_revision": 1,
+              "max_nodes": 20000
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.313,
+            "tool": "repair_plan",
+            "ok": true,
+            "result": {
+              "status": "solved",
+              "items": [
+                {
+                  "task_id": "urgent",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "flex",
+                  "date": "2026-12-08"
+                }
+              ],
+              "nodes": 3,
+              "reason": "依期限、單元時間與先修關係搜尋到通過限制的安排。"
+            }
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.316,
+            "tool": "validate_plan",
+            "arguments": {
+              "items": [
+                {
+                  "task_id": "urgent",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "flex",
+                  "date": "2026-12-08"
+                }
+              ],
+              "expected_revision": 1
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.396,
+            "tool": "validate_plan",
+            "ok": true,
+            "result": {
+              "valid": true,
+              "errors": [],
+              "daily_minutes": {
+                "2026-12-07": 60,
+                "2026-12-08": 60
+              },
+              "coverage": {
+                "scheduled": 2,
+                "pending": 2
+              }
+            }
+          },
+          {
+            "type": "Final",
+            "elapsed_ms": 0.398,
+            "status": "draft",
+            "message": "依期限、單元時間與先修關係搜尋到通過限制的安排。"
+          }
+        ],
+        "tool_calls": 4,
+        "llm_calls": 0,
+        "created_at": "2026-12-05T14:56:26.511683+00:00",
+        "duration_ms": 0.399,
+        "status": "draft"
+      }
+    }
+  },
+  {
+    "case_id": "T07",
+    "problem": "每日容量碎片需要重新分配",
+    "before": {
+      "status": "failed",
+      "items": [],
+      "revision": 1,
+      "provider": "rule",
+      "version": "baseline",
+      "message": "初次排程未通過檢查；作業二版本停止並保留舊計畫。",
+      "validation": {
+        "valid": false,
+        "errors": [
+          {
+            "code": "MISSING_TASK",
+            "message": "遺漏單元：large-b"
+          }
+        ],
+        "daily_minutes": {
+          "2026-12-07": 80,
+          "2026-12-08": 60
+        },
+        "coverage": {
+          "scheduled": 3,
+          "pending": 4
+        }
+      },
+      "trace": {
+        "run_id": "96bd37b1fa01423a969cb426303e061d",
+        "version": "baseline",
+        "provider": "rule",
+        "events": [
+          {
+            "type": "UserInput",
+            "elapsed_ms": 0.013,
+            "text": "請安排剩餘讀書單元，符合所有限制。"
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.015,
+            "summary": "先讀取最新科目、時間容量與完成紀錄。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.017,
+            "tool": "get_study_state",
+            "arguments": {}
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.1,
+            "tool": "get_study_state",
+            "ok": true,
+            "result": {
+              "name": "每日容量碎片需要重新分配",
+              "start_date": "2026-12-07",
+              "capacities": {
+                "2026-12-07": 100,
+                "2026-12-08": 100
+              },
+              "tasks": [
+                {
+                  "id": "small-a",
+                  "subject": "測試科目",
+                  "title": "small-a 單元",
+                  "minutes": 40,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "small-b",
+                  "subject": "測試科目",
+                  "title": "small-b 單元",
+                  "minutes": 40,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "large-a",
+                  "subject": "測試科目",
+                  "title": "large-a 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "large-b",
+                  "subject": "測試科目",
+                  "title": "large-b 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                }
+              ],
+              "completed": [],
+              "revision": 1,
+              "active_plan_id": null,
+              "progress": {
+                "total": 4,
+                "completed": 0,
+                "pending": 4,
+                "unit_percent": 0.0,
+                "minute_percent": 0.0,
+                "remaining_minutes": 200
+              }
+            }
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.108,
+            "summary": "依目前輸入產生候選計畫，再用工具檢查。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.115,
+            "tool": "validate_plan",
+            "arguments": {
+              "items": [
+                {
+                  "task_id": "small-a",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "small-b",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "large-a",
+                  "date": "2026-12-08"
+                }
+              ],
+              "expected_revision": 1
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.204,
+            "tool": "validate_plan",
+            "ok": true,
+            "result": {
+              "valid": false,
+              "errors": [
+                {
+                  "code": "MISSING_TASK",
+                  "message": "遺漏單元：large-b"
+                }
+              ],
+              "daily_minutes": {
+                "2026-12-07": 80,
+                "2026-12-08": 60
+              },
+              "coverage": {
+                "scheduled": 3,
+                "pending": 4
+              }
+            }
+          },
+          {
+            "type": "Final",
+            "elapsed_ms": 0.207,
+            "status": "failed",
+            "message": "初次排程未通過檢查；作業二版本停止並保留舊計畫。"
+          }
+        ],
+        "tool_calls": 2,
+        "llm_calls": 0,
+        "created_at": "2026-12-05T14:56:26.522427+00:00",
+        "duration_ms": 0.208,
+        "status": "failed"
+      }
+    },
+    "after": {
+      "status": "draft",
+      "items": [
+        {
+          "task_id": "large-a",
+          "date": "2026-12-07"
+        },
+        {
+          "task_id": "small-a",
+          "date": "2026-12-07"
+        },
+        {
+          "task_id": "large-b",
+          "date": "2026-12-08"
+        },
+        {
+          "task_id": "small-b",
+          "date": "2026-12-08"
+        }
+      ],
+      "revision": 1,
+      "provider": "rule",
+      "version": "enhanced",
+      "search_nodes": 5,
+      "message": "依期限、單元時間與先修關係搜尋到通過限制的安排。",
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "daily_minutes": {
+          "2026-12-07": 100,
+          "2026-12-08": 100
+        },
+        "coverage": {
+          "scheduled": 4,
+          "pending": 4
+        }
+      },
+      "trace": {
+        "run_id": "da1246efbde647009ba1e2cee5ffd555",
+        "version": "enhanced",
+        "provider": "rule",
+        "events": [
+          {
+            "type": "UserInput",
+            "elapsed_ms": 0.012,
+            "text": "請安排剩餘讀書單元，符合所有限制。"
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.014,
+            "summary": "先讀取最新科目、時間容量與完成紀錄。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.016,
+            "tool": "get_study_state",
+            "arguments": {}
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.1,
+            "tool": "get_study_state",
+            "ok": true,
+            "result": {
+              "name": "每日容量碎片需要重新分配",
+              "start_date": "2026-12-07",
+              "capacities": {
+                "2026-12-07": 100,
+                "2026-12-08": 100
+              },
+              "tasks": [
+                {
+                  "id": "small-a",
+                  "subject": "測試科目",
+                  "title": "small-a 單元",
+                  "minutes": 40,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "small-b",
+                  "subject": "測試科目",
+                  "title": "small-b 單元",
+                  "minutes": 40,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "large-a",
+                  "subject": "測試科目",
+                  "title": "large-a 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                },
+                {
+                  "id": "large-b",
+                  "subject": "測試科目",
+                  "title": "large-b 單元",
+                  "minutes": 60,
+                  "deadline": "2026-12-08",
+                  "prerequisites": []
+                }
+              ],
+              "completed": [],
+              "revision": 1,
+              "active_plan_id": null,
+              "progress": {
+                "total": 4,
+                "completed": 0,
+                "pending": 4,
+                "unit_percent": 0.0,
+                "minute_percent": 0.0,
+                "remaining_minutes": 200
+              }
+            }
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.102,
+            "summary": "依目前輸入產生候選計畫，再用工具檢查。"
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.109,
+            "tool": "validate_plan",
+            "arguments": {
+              "items": [
+                {
+                  "task_id": "small-a",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "small-b",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "large-a",
+                  "date": "2026-12-08"
+                }
+              ],
+              "expected_revision": 1
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.197,
+            "tool": "validate_plan",
+            "ok": true,
+            "result": {
+              "valid": false,
+              "errors": [
+                {
+                  "code": "MISSING_TASK",
+                  "message": "遺漏單元：large-b"
+                }
+              ],
+              "daily_minutes": {
+                "2026-12-07": 80,
+                "2026-12-08": 60
+              },
+              "coverage": {
+                "scheduled": 3,
+                "pending": 4
+              }
+            }
+          },
+          {
+            "type": "Decision",
+            "elapsed_ms": 0.199,
+            "summary": "候選計畫違反限制，啟用期限與先修關係感知的搜尋工具。",
+            "feedback": [
+              {
+                "code": "MISSING_TASK",
+                "message": "遺漏單元：large-b"
+              }
+            ]
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.201,
+            "tool": "repair_plan",
+            "arguments": {
+              "expected_revision": 1,
+              "max_nodes": 20000
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.291,
+            "tool": "repair_plan",
+            "ok": true,
+            "result": {
+              "status": "solved",
+              "items": [
+                {
+                  "task_id": "large-a",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "small-a",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "large-b",
+                  "date": "2026-12-08"
+                },
+                {
+                  "task_id": "small-b",
+                  "date": "2026-12-08"
+                }
+              ],
+              "nodes": 5,
+              "reason": "依期限、單元時間與先修關係搜尋到通過限制的安排。"
+            }
+          },
+          {
+            "type": "ToolCall",
+            "elapsed_ms": 0.293,
+            "tool": "validate_plan",
+            "arguments": {
+              "items": [
+                {
+                  "task_id": "large-a",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "small-a",
+                  "date": "2026-12-07"
+                },
+                {
+                  "task_id": "large-b",
+                  "date": "2026-12-08"
+                },
+                {
+                  "task_id": "small-b",
+                  "date": "2026-12-08"
+                }
+              ],
+              "expected_revision": 1
+            }
+          },
+          {
+            "type": "Observation",
+            "elapsed_ms": 0.386,
+            "tool": "validate_plan",
+            "ok": true,
+            "result": {
+              "valid": true,
+              "errors": [],
+              "daily_minutes": {
+                "2026-12-07": 100,
+                "2026-12-08": 100
+              },
+              "coverage": {
+                "scheduled": 4,
+                "pending": 4
+              }
+            }
+          },
+          {
+            "type": "Final",
+            "elapsed_ms": 0.39,
+            "status": "draft",
+            "message": "依期限、單元時間與先修關係搜尋到通過限制的安排。"
+          }
+        ],
+        "tool_calls": 4,
+        "llm_calls": 0,
+        "created_at": "2026-12-05T14:56:26.525285+00:00",
+        "duration_ms": 0.39,
+        "status": "draft"
+      }
+    }
+  }
+]

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.sqlite3*
+*.log
+.pytest_cache/
+models/*.gguf
+models/*.part
+runtime/
+!results/*.json
+!results/*.jsonl
+!results/*.csv
+!results/podman/podman_verification.log
+!results/history/restricted_host_podman/*.log

@@ -1,0 +1,579 @@
+[
+  {
+    "id": "T01",
+    "name": "正常多科安排",
+    "expected_status": "draft",
+    "project": {
+      "name": "正常多科安排",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 120,
+        "2026-12-08": 120
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "B",
+          "subject": "測試科目",
+          "title": "B 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "C",
+          "subject": "測試科目",
+          "title": "C 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T02",
+    "name": "零容量日期",
+    "expected_status": "draft",
+    "project": {
+      "name": "零容量日期",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 0,
+        "2026-12-08": 120
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "B",
+          "subject": "測試科目",
+          "title": "B 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T03",
+    "name": "總時間不足",
+    "expected_status": "infeasible",
+    "project": {
+      "name": "總時間不足",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 200,
+        "2026-12-08": 200
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 300,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "B",
+          "subject": "測試科目",
+          "title": "B 單元",
+          "minutes": 300,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T04",
+    "name": "保留已完成紀錄",
+    "expected_status": "draft",
+    "project": {
+      "name": "保留已完成紀錄",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 120,
+        "2026-12-08": 120
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "B",
+          "subject": "測試科目",
+          "title": "B 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "C",
+          "subject": "測試科目",
+          "title": "C 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": [
+            "A"
+          ]
+        }
+      ],
+      "completed": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "T05",
+    "name": "先輸入彈性單元導致緊急單元遺漏",
+    "expected_status": "draft",
+    "project": {
+      "name": "先輸入彈性單元導致緊急單元遺漏",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 60,
+        "2026-12-08": 60
+      },
+      "tasks": [
+        {
+          "id": "flex",
+          "subject": "測試科目",
+          "title": "flex 單元",
+          "minutes": 60,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        },
+        {
+          "id": "urgent",
+          "subject": "測試科目",
+          "title": "urgent 單元",
+          "minutes": 60,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T06",
+    "name": "先修單元輸入順序相反",
+    "expected_status": "draft",
+    "project": {
+      "name": "先修單元輸入順序相反",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 60,
+        "2026-12-08": 60
+      },
+      "tasks": [
+        {
+          "id": "child",
+          "subject": "測試科目",
+          "title": "child 單元",
+          "minutes": 60,
+          "deadline": "2026-12-08",
+          "prerequisites": [
+            "parent"
+          ]
+        },
+        {
+          "id": "parent",
+          "subject": "測試科目",
+          "title": "parent 單元",
+          "minutes": 60,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T07",
+    "name": "每日容量碎片需要重新分配",
+    "expected_status": "draft",
+    "project": {
+      "name": "每日容量碎片需要重新分配",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 100,
+        "2026-12-08": 100
+      },
+      "tasks": [
+        {
+          "id": "small-a",
+          "subject": "測試科目",
+          "title": "small-a 單元",
+          "minutes": 40,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        },
+        {
+          "id": "small-b",
+          "subject": "測試科目",
+          "title": "small-b 單元",
+          "minutes": 40,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        },
+        {
+          "id": "large-a",
+          "subject": "測試科目",
+          "title": "large-a 單元",
+          "minutes": 60,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        },
+        {
+          "id": "large-b",
+          "subject": "測試科目",
+          "title": "large-b 單元",
+          "minutes": 60,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T08",
+    "name": "同一天需保留先修順序",
+    "expected_status": "draft",
+    "project": {
+      "name": "同一天需保留先修順序",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 120
+      },
+      "tasks": [
+        {
+          "id": "child",
+          "subject": "測試科目",
+          "title": "child 單元",
+          "minutes": 60,
+          "deadline": "2026-12-07",
+          "prerequisites": [
+            "parent"
+          ]
+        },
+        {
+          "id": "parent",
+          "subject": "測試科目",
+          "title": "parent 單元",
+          "minutes": 60,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T09",
+    "name": "三層先修鏈反向輸入",
+    "expected_status": "draft",
+    "project": {
+      "name": "三層先修鏈反向輸入",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 30,
+        "2026-12-08": 30,
+        "2026-12-09": 30
+      },
+      "tasks": [
+        {
+          "id": "C",
+          "subject": "測試科目",
+          "title": "C 單元",
+          "minutes": 30,
+          "deadline": "2026-12-09",
+          "prerequisites": [
+            "B"
+          ]
+        },
+        {
+          "id": "B",
+          "subject": "測試科目",
+          "title": "B 單元",
+          "minutes": 30,
+          "deadline": "2026-12-08",
+          "prerequisites": [
+            "A"
+          ]
+        },
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 30,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T10",
+    "name": "總量足夠但期限前時間不足",
+    "expected_status": "infeasible",
+    "project": {
+      "name": "總量足夠但期限前時間不足",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 60,
+        "2026-12-08": 120
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 90,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T11",
+    "name": "單元不可拆分且無一天容得下",
+    "expected_status": "infeasible",
+    "project": {
+      "name": "單元不可拆分且無一天容得下",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 60,
+        "2026-12-08": 60
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 90,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T12",
+    "name": "全部完成時輸出空計畫",
+    "expected_status": "draft",
+    "project": {
+      "name": "全部完成時輸出空計畫",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 60
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        }
+      ],
+      "completed": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "T13",
+    "name": "剛好填滿一天",
+    "expected_status": "draft",
+    "project": {
+      "name": "剛好填滿一天",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 120
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 120,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T14",
+    "name": "多個期限與輸入順序",
+    "expected_status": "draft",
+    "project": {
+      "name": "多個期限與輸入順序",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 60,
+        "2026-12-08": 60,
+        "2026-12-09": 60
+      },
+      "tasks": [
+        {
+          "id": "late",
+          "subject": "測試科目",
+          "title": "late 單元",
+          "minutes": 60,
+          "deadline": "2026-12-09",
+          "prerequisites": []
+        },
+        {
+          "id": "middle",
+          "subject": "測試科目",
+          "title": "middle 單元",
+          "minutes": 60,
+          "deadline": "2026-12-08",
+          "prerequisites": []
+        },
+        {
+          "id": "early",
+          "subject": "測試科目",
+          "title": "early 單元",
+          "minutes": 60,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T15",
+    "name": "截止日容量為零",
+    "expected_status": "infeasible",
+    "project": {
+      "name": "截止日容量為零",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 0,
+        "2026-12-08": 120
+      },
+      "tasks": [
+        {
+          "id": "A",
+          "subject": "測試科目",
+          "title": "A 單元",
+          "minutes": 30,
+          "deadline": "2026-12-07",
+          "prerequisites": []
+        }
+      ],
+      "completed": []
+    }
+  },
+  {
+    "id": "T16",
+    "name": "七單元考研示範",
+    "expected_status": "draft",
+    "project": {
+      "name": "考研讀書規劃示範",
+      "start_date": "2026-12-07",
+      "capacities": {
+        "2026-12-07": 120,
+        "2026-12-08": 120,
+        "2026-12-09": 120,
+        "2026-12-10": 0,
+        "2026-12-11": 120,
+        "2026-12-12": 120,
+        "2026-12-13": 120
+      },
+      "tasks": [
+        {
+          "id": "os-1",
+          "subject": "作業系統",
+          "title": "Process 與 Thread 複習",
+          "minutes": 60,
+          "deadline": "2026-12-09"
+        },
+        {
+          "id": "algo-2",
+          "subject": "演算法",
+          "title": "遞迴式練習",
+          "minutes": 90,
+          "deadline": "2026-12-10",
+          "prerequisites": [
+            "algo-1"
+          ]
+        },
+        {
+          "id": "la-1",
+          "subject": "線性代數",
+          "title": "最小平方計算題",
+          "minutes": 90,
+          "deadline": "2026-12-11"
+        },
+        {
+          "id": "algo-1",
+          "subject": "演算法",
+          "title": "遞迴式觀念複習",
+          "minutes": 60,
+          "deadline": "2026-12-09"
+        },
+        {
+          "id": "ds-1",
+          "subject": "資料結構",
+          "title": "Stack 與 Queue 手寫",
+          "minutes": 60,
+          "deadline": "2026-12-12"
+        },
+        {
+          "id": "co-1",
+          "subject": "計算機組織",
+          "title": "MIPS 資料流複習",
+          "minutes": 90,
+          "deadline": "2026-12-13"
+        },
+        {
+          "id": "os-2",
+          "subject": "作業系統",
+          "title": "Scheduling 練習",
+          "minutes": 60,
+          "deadline": "2026-12-13",
+          "prerequisites": [
+            "os-1"
+          ]
+        }
+      ],
+      "completed": []
+    }
+  }
+]

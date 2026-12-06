@@ -1,0 +1,163 @@
+{
+  "status": "draft",
+  "items": [
+    {
+      "task_id": "A",
+      "date": "2026-12-07"
+    },
+    {
+      "task_id": "B",
+      "date": "2026-12-07"
+    },
+    {
+      "task_id": "C",
+      "date": "2026-12-08"
+    }
+  ],
+  "revision": 1,
+  "provider": "rule",
+  "version": "baseline",
+  "message": "候選計畫已通過檢查，採用後才會保存。",
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "daily_minutes": {
+      "2026-12-07": 120,
+      "2026-12-08": 60
+    },
+    "coverage": {
+      "scheduled": 3,
+      "pending": 3
+    }
+  },
+  "trace": {
+    "run_id": "5383a9199e7943008da2d107ca0c4aae",
+    "version": "baseline",
+    "provider": "rule",
+    "events": [
+      {
+        "type": "UserInput",
+        "elapsed_ms": 0.042,
+        "text": "請安排剩餘讀書單元，符合所有限制。"
+      },
+      {
+        "type": "Decision",
+        "elapsed_ms": 0.049,
+        "summary": "先讀取最新科目、時間容量與完成紀錄。"
+      },
+      {
+        "type": "ToolCall",
+        "elapsed_ms": 0.055,
+        "tool": "get_study_state",
+        "arguments": {}
+      },
+      {
+        "type": "Observation",
+        "elapsed_ms": 0.199,
+        "tool": "get_study_state",
+        "ok": true,
+        "result": {
+          "name": "正常多科安排",
+          "start_date": "2026-12-07",
+          "capacities": {
+            "2026-12-07": 120,
+            "2026-12-08": 120
+          },
+          "tasks": [
+            {
+              "id": "A",
+              "subject": "測試科目",
+              "title": "A 單元",
+              "minutes": 60,
+              "deadline": "2026-12-09",
+              "prerequisites": []
+            },
+            {
+              "id": "B",
+              "subject": "測試科目",
+              "title": "B 單元",
+              "minutes": 60,
+              "deadline": "2026-12-09",
+              "prerequisites": []
+            },
+            {
+              "id": "C",
+              "subject": "測試科目",
+              "title": "C 單元",
+              "minutes": 60,
+              "deadline": "2026-12-09",
+              "prerequisites": []
+            }
+          ],
+          "completed": [],
+          "revision": 1,
+          "active_plan_id": null,
+          "progress": {
+            "total": 3,
+            "completed": 0,
+            "pending": 3,
+            "unit_percent": 0.0,
+            "minute_percent": 0.0,
+            "remaining_minutes": 180
+          }
+        }
+      },
+      {
+        "type": "Decision",
+        "elapsed_ms": 0.202,
+        "summary": "依目前輸入產生候選計畫，再用工具檢查。"
+      },
+      {
+        "type": "ToolCall",
+        "elapsed_ms": 0.217,
+        "tool": "validate_plan",
+        "arguments": {
+          "items": [
+            {
+              "task_id": "A",
+              "date": "2026-12-07"
+            },
+            {
+              "task_id": "B",
+              "date": "2026-12-07"
+            },
+            {
+              "task_id": "C",
+              "date": "2026-12-08"
+            }
+          ],
+          "expected_revision": 1
+        }
+      },
+      {
+        "type": "Observation",
+        "elapsed_ms": 0.39,
+        "tool": "validate_plan",
+        "ok": true,
+        "result": {
+          "valid": true,
+          "errors": [],
+          "daily_minutes": {
+            "2026-12-07": 120,
+            "2026-12-08": 60
+          },
+          "coverage": {
+            "scheduled": 3,
+            "pending": 3
+          }
+        }
+      },
+      {
+        "type": "Final",
+        "elapsed_ms": 0.396,
+        "status": "draft",
+        "message": "候選計畫已通過檢查，採用後才會保存。"
+      }
+    ],
+    "tool_calls": 2,
+    "llm_calls": 0,
+    "created_at": "2026-12-05T14:56:26.477112+00:00",
+    "duration_ms": 0.397,
+    "status": "draft"
+  }
+}

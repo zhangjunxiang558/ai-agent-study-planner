@@ -1,0 +1,35 @@
+test_all_done_and_zero_capacity (test_core.CoreTests.test_all_done_and_zero_capacity) ... ok
+test_baseline_and_enhanced_use_same_guard (test_core.CoreTests.test_baseline_and_enhanced_use_same_guard) ... ok
+test_bounded_tool_loop (test_core.CoreTests.test_bounded_tool_loop) ... ok
+test_concurrent_writers_only_one_accepts_revision (test_core.CoreTests.test_concurrent_writers_only_one_accepts_revision) ... ok
+test_duplicate_missing_wrong_date_and_forged_duration (test_core.CoreTests.test_duplicate_missing_wrong_date_and_forged_duration) ... ok
+test_enhanced_preserves_completed_and_saves (test_core.CoreTests.test_enhanced_preserves_completed_and_saves) ... ok
+test_every_fixture_oracle_and_enhancement (test_core.CoreTests.test_every_fixture_oracle_and_enhancement) ... ok
+test_invalid_plan_does_not_destroy_saved_plan (test_core.CoreTests.test_invalid_plan_does_not_destroy_saved_plan) ... ok
+test_project_rejects_boolean_capacity (test_core.CoreTests.test_project_rejects_boolean_capacity) ... ok
+test_project_rejects_cyclic_dependencies (test_core.CoreTests.test_project_rejects_cyclic_dependencies) ... ok
+test_project_rejects_duplicate_and_unknown_completed (test_core.CoreTests.test_project_rejects_duplicate_and_unknown_completed) ... ok
+test_project_rejects_missing_deadline (test_core.CoreTests.test_project_rejects_missing_deadline) ... ok
+test_project_rejects_negative_time (test_core.CoreTests.test_project_rejects_negative_time) ... ok
+test_project_rejects_unknown_dependency (test_core.CoreTests.test_project_rejects_unknown_dependency) ... ok
+test_repeat_completion_is_idempotent (test_core.CoreTests.test_repeat_completion_is_idempotent) ... ok
+test_search_limit_is_not_infeasible_proof (test_core.CoreTests.test_search_limit_is_not_infeasible_proof) ... ok
+test_stale_save_does_not_overwrite_plan (test_core.CoreTests.test_stale_save_does_not_overwrite_plan) ... ok
+test_success_trace_contains_full_workflow (test_core.CoreTests.test_success_trace_contains_full_workflow) ... ok
+test_tool_whitelist_and_adoption_gate (test_core.CoreTests.test_tool_whitelist_and_adoption_gate) ... ok
+test_unknown_progress_task_is_rejected (test_core.CoreTests.test_unknown_progress_task_is_rejected) ... ok
+test_invalid_json_and_http_error (test_llm.LLMContractTests.test_invalid_json_and_http_error) ... ok
+test_json_plan_contract (test_llm.LLMContractTests.test_json_plan_contract) ... ok
+test_llm_candidate_invalid_then_constraint_repair (test_llm.LLMContractTests.test_llm_candidate_invalid_then_constraint_repair) ... ok
+test_missing_config_fails_without_fake_local_llm (test_llm.LLMContractTests.test_missing_config_fails_without_fake_local_llm) ... ok
+test_open_model_failure_stops_without_rule_fallback (test_llm.LLMContractTests.test_open_model_failure_stops_without_rule_fallback) ... ok
+test_open_model_pins_model_and_schema_but_not_the_answer (test_llm.LLMContractTests.test_open_model_pins_model_and_schema_but_not_the_answer) ... ok
+test_timeout_does_not_change_memory (test_llm.LLMContractTests.test_timeout_does_not_change_memory) ... ok
+test_generate_adopt_and_complete (test_ui.UITests.test_generate_adopt_and_complete) ... ok
+test_invalid_project_input_is_shown_and_does_not_crash (test_ui.UITests.test_invalid_project_input_is_shown_and_does_not_crash) ... ok
+test_valid_project_edit_and_version_switch (test_ui.UITests.test_valid_project_edit_and_version_switch) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.457s
+
+OK

@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-12-06T03:15:04.436027+00:00",
+  "status": "failed",
+  "scope": "Podman app + open model + persistence",
+  "steps": [
+    {
+      "name": "podman_info",
+      "returncode": 1
+    }
+  ],
+  "error": "podman_info failed"
+}

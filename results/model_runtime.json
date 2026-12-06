@@ -1,0 +1,92 @@
+{
+  "status": "ready",
+  "model_sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+  "model_size_bytes": 639446688,
+  "runtime_version_output": "version: 1.1.1-dev (build 12977, commit 1579b0254)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "command": [
+    "/workspace/scratch/7d6165be1fa2/tmp/llama-runtime/llama-b12977/llama-server",
+    "-m",
+    "/workspace/scratch/7d6165be1fa2/tmp/open-model/Qwen3-0.6B-Q8_0.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "-t",
+    "8",
+    "-c",
+    "4096",
+    "--parallel",
+    "1",
+    "--jinja",
+    "--chat-template-kwargs",
+    "{\"enable_thinking\":false}",
+    "--alias",
+    "qwen3-0.6b-q8_0"
+  ],
+  "threads": 8,
+  "context_size": 4096,
+  "health": {
+    "status": "ok"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "qwen3-0.6b-q8_0",
+        "model": "qwen3-0.6b-q8_0",
+        "modified_at": "",
+        "size": "",
+        "digest": "",
+        "type": "model",
+        "description": "",
+        "tags": [
+          ""
+        ],
+        "capabilities": [
+          "completion"
+        ],
+        "parameters": "",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "",
+          "families": [
+            ""
+          ],
+          "parameter_size": "",
+          "quantization_level": ""
+        }
+      }
+    ],
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen3-0.6b-q8_0",
+        "aliases": [
+          "qwen3-0.6b-q8_0"
+        ],
+        "tags": [],
+        "object": "model",
+        "architecture": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ]
+        },
+        "created": 1796527002,
+        "owned_by": "llamacpp",
+        "meta": {
+          "vocab_type": 2,
+          "n_vocab": 151936,
+          "n_ctx": 4096,
+          "n_ctx_train": 40960,
+          "n_embd": 1024,
+          "n_params": 596049920,
+          "size": 633495552,
+          "ftype": "Q8_0"
+        }
+      }
+    ]
+  }
+}

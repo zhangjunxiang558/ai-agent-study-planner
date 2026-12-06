@@ -1,0 +1,2 @@
+## podman_info
+time="2026-12-06T11:15:04+08:00" level=fatal msg="Error determining cgroups mode"

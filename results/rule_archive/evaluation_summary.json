@@ -1,0 +1,52 @@
+{
+  "experiment": "paired rule-provider planning enhancement",
+  "provider": "rule",
+  "live_llm_tested": false,
+  "measured_at_utc": "2026-12-05T14:56:26.588622+00:00",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "repeats": 3,
+  "cases": 16,
+  "case_sha256": "8d63c811a415359547d169c1b6d47663c8c9d69d382713b8cddd9659fd872bf9",
+  "source_sha256": {
+    "src/study_agent/__init__.py": "b1ada8dcee48cd6b49bda0bc11c2563cb8e5f43415f721d7e9a26ad74288ab1d",
+    "src/study_agent/agent.py": "e362681f817fb3564a3b8dbaf514d901c96d4dbc37748378cce717ea6f1a3681",
+    "src/study_agent/cli.py": "79250f0f0435a65ff056893095f32b0ee63f9e00763ecad724fedd9d06f8ebef",
+    "src/study_agent/demo.py": "5bf456e7f94a7cc90d4638b5cbfbe093c9242a889b27762d7c5c9b63719b3519",
+    "src/study_agent/domain.py": "08c95131ab764652b9a531c2d568bf5f18a5e7884386484add8a6a26cbc88909",
+    "src/study_agent/planning.py": "0fa3f0f85e72bf9ad513bdb0a0acc25aa7237dddb724181b7f71e4488846a81e",
+    "src/study_agent/providers.py": "d92fa58882cb02dbdfcaca5aa01f4ff0e239f0202cec9e5c222b690d5d8be316",
+    "src/study_agent/storage.py": "c724e4f5076ce9624f60846cab0b9a712a2f29621063553fd788a438cc9976d5"
+  },
+  "latency_scope": "controller start through Final event; excludes trace persistence, UI and process start",
+  "versions": {
+    "baseline": {
+      "passed": 18,
+      "total": 48,
+      "case_pass_rate": 0.375,
+      "feasible_successes": 18,
+      "feasible_total": 36,
+      "feasible_success_rate": 0.5,
+      "saved_plans": 18,
+      "saved_compliance_rate": 1.0,
+      "median_ms": 0.201,
+      "max_ms": 1.142,
+      "mean_tool_calls": 2,
+      "llm_calls": 0
+    },
+    "enhanced": {
+      "passed": 48,
+      "total": 48,
+      "case_pass_rate": 1.0,
+      "feasible_successes": 36,
+      "feasible_total": 36,
+      "feasible_success_rate": 1.0,
+      "saved_plans": 36,
+      "saved_compliance_rate": 1.0,
+      "median_ms": 0.322,
+      "max_ms": 1.505,
+      "mean_tool_calls": 3,
+      "llm_calls": 0
+    }
+  }
+}

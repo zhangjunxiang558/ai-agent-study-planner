@@ -1,0 +1,71 @@
+{
+  "name": "考研讀書規劃示範",
+  "start_date": "2026-12-07",
+  "capacities": {
+    "2026-12-07": 120,
+    "2026-12-08": 120,
+    "2026-12-09": 120,
+    "2026-12-10": 0,
+    "2026-12-11": 120,
+    "2026-12-12": 120,
+    "2026-12-13": 120
+  },
+  "tasks": [
+    {
+      "id": "os-1",
+      "subject": "作業系統",
+      "title": "Process 與 Thread 複習",
+      "minutes": 60,
+      "deadline": "2026-12-09"
+    },
+    {
+      "id": "algo-2",
+      "subject": "演算法",
+      "title": "遞迴式練習",
+      "minutes": 90,
+      "deadline": "2026-12-10",
+      "prerequisites": [
+        "algo-1"
+      ]
+    },
+    {
+      "id": "la-1",
+      "subject": "線性代數",
+      "title": "最小平方計算題",
+      "minutes": 90,
+      "deadline": "2026-12-11"
+    },
+    {
+      "id": "algo-1",
+      "subject": "演算法",
+      "title": "遞迴式觀念複習",
+      "minutes": 60,
+      "deadline": "2026-12-09"
+    },
+    {
+      "id": "ds-1",
+      "subject": "資料結構",
+      "title": "Stack 與 Queue 手寫",
+      "minutes": 60,
+      "deadline": "2026-12-12"
+    },
+    {
+      "id": "co-1",
+      "subject": "計算機組織",
+      "title": "MIPS 資料流複習",
+      "minutes": 90,
+      "deadline": "2026-12-13"
+    },
+    {
+      "id": "os-2",
+      "subject": "作業系統",
+      "title": "Scheduling 練習",
+      "minutes": 60,
+      "deadline": "2026-12-13",
+      "prerequisites": [
+        "os-1"
+      ]
+    }
+  ],
+  "completed": []
+}
