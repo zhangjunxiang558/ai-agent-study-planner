@@ -75,12 +75,14 @@
   },
   "cover_information_completed": true,
   "github": {
-    "status": "repository_created",
+    "status": "uploaded",
     "url": "https://github.com/zhangjunxiang558/ai-agent-study-planner",
     "visibility": "private",
     "default_branch": "main",
     "teacher_access_status": "not_confirmed",
-    "ci_status": "not_verified"
+    "ci_status": "not_verified",
+    "verified_content_commit": "9597c7b95a18734cda3d8e60720c55f70128e5e2",
+    "files_uploaded": 282
   },
   "all_teacher_requirements_completed": false
 }
